@@ -1,5 +1,5 @@
 rm(list=ls())
-setwd("F:/R Projects/cpmadsen.github.io")
+# setwd("F:/R Projects/cpmadsen.github.io")
 
 
 # Define server logic required to draw a histogram

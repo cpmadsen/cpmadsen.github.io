@@ -1,6 +1,4 @@
-# background_img_1 = "carousel_pictures/Germany_Dresden_ForestCenterTown.png"
-# background_img_2 = "carousel_pictures/river_view.png"
-# background_img_3 = "carousel_pictures/Germany_BlackForest.png"
+
 
 backgroundImageCSS <- "/* background-color: #cccccc; */
                        height: 91vh;
