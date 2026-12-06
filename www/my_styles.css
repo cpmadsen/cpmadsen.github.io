@@ -8,8 +8,8 @@ body { margin: 0; overflow-x: hidden; background: #0b0d17; color: #f0f4f8; font-
 
 /* 2. Page Scroll Content */
 .scroll-section {
-  position: relative; z-index: 2; height: 100vh; padding: 40px 40px 40px 100px;
-  pointer-events: none;
+  position: relative; z-index: 12; height: 100vh; padding: 40px 40px 40px 100px;
+  /*pointer-events: none;*/
 }
 
 /* 3. Interactive Moon Pins Layer (Must be above scroll sections) */

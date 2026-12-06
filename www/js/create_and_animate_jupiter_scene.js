@@ -295,3 +295,32 @@ document.addEventListener('DOMContentLoaded', function() {
         renderer.setSize(window.innerWidth, window.innerHeight);
         });
       });
+      
+      // React to vertical scroll of the website, tracking the proportion
+      // of the website already scrolled and sending that as an input
+      // to R Shiny server.
+      let scrollTimeout;
+        
+        $(window).on('scroll', function() {
+          // Throttle updates to every 100ms for better performance
+          clearTimeout(scrollTimeout);
+          scrollTimeout = setTimeout(function() {
+            
+            let scrollTop = $(window).scrollTop();
+            let docHeight = $(document).height();
+            let winHeight = $(window).height();
+            let scrollableHeight = docHeight - winHeight;
+            
+            // Avoid division by zero if page doesn't scroll
+            let scrollPercent = scrollableHeight > 0 
+              ? Math.round((scrollTop / scrollableHeight) * 100) 
+              : 0;
+            
+            // Clamp between 0 and 100 (handles iOS/Mac bounce scrolling)
+            scrollPercent = Math.min(100, Math.max(0, scrollPercent));
+            
+            // Send to Shiny as input$scroll_pct
+            Shiny.setInputValue('scroll_pct', scrollPercent);
+            
+          }, 50); 
+        });
