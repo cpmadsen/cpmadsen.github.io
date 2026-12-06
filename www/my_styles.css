@@ -1,52 +1,86 @@
-body { margin: 0; overflow-x: hidden; background: #0b0d17; color: #f0f4f8; font-family: sans-serif; }
-      
-/* 1. 3D Canvas Layer */
+/* Base Sci-Fi Terminal Styling */
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: #04070a;
+  color: #00ff66;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+/* Hide default empty bslib tab-content container so it doesn't block clicks */
+.tab-content {
+  display: none !important;
+}
+
+/* 1. Horizontal Sci-Fi Navbar */
+.navbar {
+  background: rgba(4, 14, 10, 0.85) !important;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(0, 255, 102, 0.45);
+  box-shadow: 0 0 20px rgba(0, 255, 102, 0.15);
+  z-index: 100 !important;
+}
+
+.navbar-brand {
+  color: #00ff66 !important;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-shadow: 0 0 8px rgba(0, 255, 102, 0.7);
+}
+
+.navbar-nav .nav-link {
+  color: rgba(0, 255, 102, 0.7) !important;
+  border: 1px solid transparent;
+  margin: 0 6px;
+  padding: 6px 14px !important;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 13px;
+  transition: all 0.25s ease;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+  color: #04070a !important;
+  background: #00ff66 !important;
+  border-color: #00ff66;
+  box-shadow: 0 0 14px rgba(0, 255, 102, 0.8);
+  font-weight: bold;
+}
+
+/* 2. 3D Canvas & Moon Callouts */
 #globe-container {
-  position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: 1;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 1;
   pointer-events: none;
 }
 
-/* 2. Page Scroll Content */
-.scroll-section {
-  position: relative; z-index: 12; height: 100vh; padding: 40px 40px 40px 100px;
-  /*pointer-events: none;*/
-}
-
-/* 3. Interactive Moon Pins Layer (Must be above scroll sections) */
 #labels-layer {
-  position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: 10;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 10;
   pointer-events: none;
 }
-
-.moon-marker {
-  position: absolute; top: 0; left: 0;
-  transform: translate(-50%, -50%);
-  display: flex; align-items: center; gap: 8px;
-}
-
-.moon-btn {
-  pointer-events: auto;
-  width: 20px; height: 20px;
-  border-radius: 50%;
-  border: 2px solid #ffffff;
-  background: #ff6b35;
-  cursor: pointer;
-  box-shadow: 0 0 10px rgba(255, 107, 53, 0.8);
-  transition: transform 0.2s, opacity 0.2s;
-}
-.moon-btn:hover { transform: scale(1.3); }
-.moon-btn.is-hidden { opacity: 0; pointer-events: none; transform: scale(0.4); }
 
 .moon-callout {
   position: absolute;
-  background: rgba(18, 24, 40, 0.95);
-  color: white;
   top: 0;
   left: 0;
+  padding: 3px 8px;
+  background: rgba(4, 16, 10, 0.85);
+  border: 1px solid rgba(0, 255, 102, 0.4);
+  color: rgba(0, 255, 102, 0.75);
+  font-size: 12px;
+  letter-spacing: 1px;
   pointer-events: none;
   opacity: 0;
-  color: rgba(190, 195, 205, 0.55); /* Dull, semi-transparent grey by default */
-  border-color: rgba(190, 195, 205, 0.3); /* If your callout uses a border */
   transition: opacity 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
@@ -55,95 +89,230 @@ body { margin: 0; overflow-x: hidden; background: #0b0d17; color: #f0f4f8; font-
 }
 
 .moon-callout.is-hovered {
-  color: #ff2a2a; /* Bright red when hovered */
+  color: #ff2a2a;
   border-color: #ff2a2a;
+  box-shadow: 0 0 10px rgba(255, 42, 42, 0.6);
 }
 
-.moon-marker.is-back .moon-callout { opacity: 0.4; border-left-color: #666; }
-
-/* 4. Left-Side Slide-Out Bookmarks & Cards */
-#bookmarks-drawer {
+/* Telemetry Readout */
+#hud-telemetry {
   position: fixed;
-  top: 50%; left: 0;
-  transform: translate(-85%, -50%);
-  z-index: 20;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.bookmark-item {
-  display: flex;
-  align-items: stretch;
-  /* Slide card off-screen to the left, leaving only the 42px tab sticking out */
-  /*transform: translateX(-280px);*/
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.bookmark-item.revealed {
-  transform: translateX(85%);
-}
-
-.bookmark-card {
-  width: 280px;
-  background: rgba(18, 24, 40, 0.95);
-  border: 1px solid #2d3a59;
-  border-left: none;
-  padding: 16px;
-  box-sizing: border-box;
-  box-shadow: 4px 4px 16px rgba(0,0,0,0.5);
-}
-
-
-.bookmark-content {
-  position: fixed; /* Removes the 600x600 box from parent layout sizing */
-  top: 50%;
-  left: 0;            /* Or left: 100% to hang off the right edge of .bookmark-card */
-  width: 280px;
-  height: 600px;
-  transform: scale(1.0, 0.0) translateY(-50%);
-  transform-origin: center;
-  background: rgba(18, 24, 40, 0.95);
-  border: 1px solid #2d3a59;
-  padding: 16px;
-  box-sizing: border-box;
-  box-shadow: 4px 4px 16px rgba(0,0,0,0.5);
-  z-index: 30;
-  transition: transform 0.3s ease, opacity 0.3s ease;
-  /* Optional: hide until parent has .revealed so it doesn't intercept clicks */
-  opacity: 0;
+  bottom: 16px;
+  right: 20px;
+  z-index: 40;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  color: rgba(0, 255, 102, 0.75);
+  background: rgba(4, 14, 10, 0.75);
+  padding: 6px 12px;
+  border: 1px solid rgba(0, 255, 102, 0.35);
   pointer-events: none;
 }
 
-.bookmark-content.revealed {
-  transform: translateY(-50%) scale(1.0, 1.0);
-  opacity: 1;
+/* 3. Scroll Runway (Drives 0 to 100% scroll progress) */
+#scroll-runway {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.scroll-spacer {
+  height: 125vh;
+  width: 100%;
+}
+
+/* 4. Centered Holographic Sci-Fi Cards */
+#hud-cards-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.sci-fi-card {
+  position: fixed;
+  top: 52%;
+  left: 50%;
+  width: min(820px, 90vw);
+  max-height: 78vh;
+  display: flex;
+  flex-direction: column;
+  /* Translucent glassmorphism so Jupiter & moons shine through */
+  background: rgba(4, 18, 12, 0.62);
+  backdrop-filter: blur(6px);
+  border: 1px solid #00ff66;
+  box-shadow: 0 0 28px rgba(0, 255, 102, 0.28), inset 0 0 18px rgba(0, 255, 102, 0.12);
+  color: #00ff66;
+  
+  /* Controlled dynamically by JS scroll/click state */
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0);
+  transform-origin: center center;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Corner HUD bracket accents */
+.sci-fi-card::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  width: 18px;
+  height: 18px;
+  border-top: 3px solid #00ff66;
+  border-left: 3px solid #00ff66;
+  pointer-events: none;
+}
+
+.sci-fi-card::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 18px;
+  height: 18px;
+  border-bottom: 3px solid #00ff66;
+  border-right: 3px solid #00ff66;
+  pointer-events: none;
+}
+
+.sci-fi-card.is-interactive {
   pointer-events: auto;
 }
 
-.bookmark-card h4 { margin: 0 0 6px 0; color: #ff6b35; font-size: 16px; }
-.bookmark-card p { margin: 0; font-size: 13px; line-height: 1.4; color: #cbd5e1; }
+/* Fullscreen Mode */
+.sci-fi-card.is-fullscreen {
+  top: 56px !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: calc(100vh - 56px) !important;
+  max-height: none !important;
+  transform: none !important;
+  opacity: 1 !important;
+  z-index: 90;
+  background: rgba(4, 16, 10, 0.85);
+}
 
-.bookmark-tab {
-  width: 42px;
-  background: #1e293b;
-  border: 1px solid #ff6b35;
-  border-left: none;
-  border-radius: 0 8px 8px 0;
-  color: #fff;
+.sci-fi-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  background: rgba(0, 255, 102, 0.12);
+  border-bottom: 1px solid rgba(0, 255, 102, 0.4);
+}
+
+.sci-fi-card-title {
   font-weight: bold;
-  font-size: 13px;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-shadow: 0 0 8px rgba(0, 255, 102, 0.8);
+}
+
+.sci-fi-card-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.hud-btn {
+  background: rgba(0, 255, 102, 0.1);
+  border: 1px solid #00ff66;
+  color: #00ff66;
+  width: 80px;
+  height: 28px;
+  font-size: 14px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
-  padding: 10px 0;
-  transition: background 0.2s;
+  transition: all 0.2s ease;
 }
 
-.bookmark-tab:hover, .bookmark-item.revealed .bookmark-tab {
-  background: #ff6b35;
-  color: #0b0d17;
+.hud-fullscreen-btn {
+  width: 120px;
+}
+
+.hud-btn:hover {
+  background: #00ff66;
+  color: #04070a;
+  box-shadow: 0 0 10px #00ff66;
+}
+
+.sci-fi-card-body {
+  padding: 20px 24px;
+  overflow-y: auto;
+  line-height: 1.55;
+}
+
+.sci-fi-card-body a {
+  color: #7affb2;
+  text-decoration: underline;
+}
+
+.sci-fi-flex-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* 5. Sequential Line-by-Line Sci-Fi Blip Reveal */
+.sci-fi-line {
+  opacity: 0;
+  transform: translateX(-14px);
+  filter: brightness(2.2);
+  transition: opacity 0.22s steps(3, end), transform 0.22s ease-out, filter 0.3s ease;
+}
+
+.sci-fi-line.is-blipped {
+  opacity: 1;
+  transform: translateX(0);
+  filter: brightness(1);
+  text-shadow: 0 0 6px rgba(0, 255, 102, 0.35);
+}
+
+/* Moon-specific Navbar Hover & Active States */
+#main_nav .nav-link[data-value="pt1"]:hover,
+#main_nav .nav-link[data-value="pt1"].active {
+  background: #ffb703 !important;
+  border-color: #ffb703 !important;
+  box-shadow: 0 0 14px rgba(255, 183, 3, 0.8) !important;
+  color: #04070a !important;
+}
+
+#main_nav .nav-link[data-value="pt2"]:hover,
+#main_nav .nav-link[data-value="pt2"].active {
+  background: #8ecae6 !important;
+  border-color: #8ecae6 !important;
+  box-shadow: 0 0 14px rgba(142, 202, 230, 0.8) !important;
+  color: #04070a !important;
+}
+
+#main_nav .nav-link[data-value="pt3"]:hover,
+#main_nav .nav-link[data-value="pt3"].active {
+  background: #cdb4db !important;
+  border-color: #cdb4db !important;
+  box-shadow: 0 0 14px rgba(205, 180, 219, 0.8) !important;
+  color: #04070a !important;
+}
+
+#main_nav .nav-link[data-value="pt4"]:hover,
+#main_nav .nav-link[data-value="pt4"].active {
+  background: #90be6d !important;
+  border-color: #90be6d !important;
+  box-shadow: 0 0 14px rgba(144, 190, 109, 0.8) !important;
+  color: #04070a !important;
+}
+
+/* Keep vertical scrolling strictly tied to the main page unless in fullscreen */
+.sci-fi-card:not(.is-fullscreen) .sci-fi-card-body {
+  overflow-y: hidden;
+}
+
+.sci-fi-card .rt-table {
+  overflow-y: hidden !important;
 }
