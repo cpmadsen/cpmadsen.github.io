@@ -1,12 +1,11 @@
 library(shiny)
 library(bslib)
 library(plotly)
-library(reactable)
-library(dplyr)
+library(magrittr)
 
 # Lay out section labels.
 sec_1_lbl = "About Me"
-sec_2_lbl = "Workflow"
+sec_2_lbl = "Example Workflow"
 sec_3_lbl = "Portfolio I"
 sec_4_lbl = "Portfolio II"
 
@@ -73,6 +72,10 @@ server <- function(input, output, session) {
     if (is.null(input$scroll_pct)) "0" else as.character(input$scroll_pct)
   })
   
+  output$penguins_tbl_output = renderTable({
+    first_three_cols = names(penguins)[c(1:3)]
+    penguins |> dplyr::slice(1:5) |> dplyr::select(first_three_cols)
+    })
   # # Make a complicated function that generates a 3D plotly boxplot from the penguins dataset;
   # # run said function and write to output$excel_to_plotly_fig.
   # source("www/R/create_3d_penguin_boxplot.R", local = T)

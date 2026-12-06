@@ -79,7 +79,7 @@ document.addEventListener('DOMContentLoaded', function() {
   // so scrolling into each card naturally brings its moon to the front (+Z)
   const moonConfigs = [
     { id: 'pt1', name: 'About Me',     angle: -Math.PI * 0.25, distance: 0.90, radius: 0.09, tiltZ: 0.25,  tiltX: 0.10, color: 0xffb703 },
-    { id: 'pt2', name: 'Workflow',  angle: -Math.PI * 0.75, distance: 1.35, radius: 0.12, tiltZ: -0.45, tiltX: 0.20, color: 0x8ecae6 },
+    { id: 'pt2', name: 'Example Workflow',  angle: -Math.PI * 0.75, distance: 1.35, radius: 0.12, tiltZ: -0.45, tiltX: 0.20, color: 0x8ecae6 },
     { id: 'pt3', name: 'Portfolio I', angle: -Math.PI * 1.25, distance: 1.50, radius: 0.14, tiltZ: 0.35,  tiltX: -0.25, color: 0xcdb4db },
     { id: 'pt4', name: 'Portfolio II',angle: -Math.PI * 1.75, distance: 1.30, radius: 0.13, tiltZ: -0.15, tiltX: -0.15, color: 0x90be6d }
   ];
