@@ -1,9 +1,9 @@
 # Construct static elements for the website.
 
-library(ggplot2)
-library(sf)
-library(rnaturalearth)
-library(basemaps)
+# library(ggplot2)
+# library(sf)
+# library(rnaturalearth)
+# library(basemaps)
 
 # 1. Map
 island_locs = data.frame(
@@ -56,5 +56,6 @@ ggsave(filename = "www/bodymass_flipperlen_plot.png", plot = bodymass_flipper_le
 
 # -----------
 
-# When the app is ready to be published to Github, rerun below line.
+# When the app is ready to be published to Github, rerun below lines.
+unlink("docs", recursive = TRUE)
 shinylive::export(appdir = "app/", destdir = "docs")

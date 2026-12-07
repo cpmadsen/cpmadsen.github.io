@@ -55,7 +55,8 @@ ui <- page_navbar(
       div(class = "scroll-spacer", `data-zone` = "pt4")
     ),
     
-    tags$script(src = "js/create_and_animate_jupiter_scene.js")
+    tags$script(src = "js/create_and_animate_jupiter_scene.js"),
+    tags$script(src = "js/add_maxcard_expand_buttons.js")
   ),
   
   # Horizontal Navbar Tabs linked to the 4 Moons

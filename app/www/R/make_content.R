@@ -36,8 +36,9 @@ card_portfolio_1 <- make_hud_card(
     class = "sci-fi-line sci-fi-flex-row",
     h2("Your Data", style = "margin-left:40%;margin-bottom:-1rem;"),
     span(
-      div(h5("E.g.:", style = 'margin-bottom:3rem;'),
-          shiny::HTML("<img src='https://upload.wikimedia.org/wikipedia/commons/6/60/Microsoft_Office_Excel_%282025%E2%80%93present%29.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original' style='max-width:60px; filter: drop-shadow(0 0 8px rgba(0,255,102,0.4));'>")),
+      div(
+        h5("E.g.:", style = 'margin-bottom:3rem;'),
+        shiny::HTML("<img src='https://upload.wikimedia.org/wikipedia/commons/6/60/Microsoft_Office_Excel_%282025%E2%80%93present%29.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original' style='max-width:60px; filter: drop-shadow(0 0 8px rgba(0,255,102,0.4));'>")),
       shiny::HTML("<img src='https://upload.wikimedia.org/wikipedia/commons/d/d7/Sql_data_base_with_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original' style='max-width:90px; filter: drop-shadow(0 0 8px rgba(0,255,102,0.4));'>"),
       tableOutput('penguins_tbl_output'),
       style = 'position:relative; margin-inline:20%; display: flex; font-size: 14px; gap:40px;'
@@ -45,7 +46,7 @@ card_portfolio_1 <- make_hud_card(
   ),
   # Arrow pointing down - let's add diagonal to left and diagonal to right
   span(
-    style='display:flex; justify-content:center; gap: 75px;',
+    style='display:flex; justify-content:center; gap: 125px;',
     class = "sci-fi-line",
     make_arrow_svg('down-left'),
     make_arrow_svg('down'),
@@ -55,9 +56,13 @@ card_portfolio_1 <- make_hud_card(
   span(
     style='display:flex; justify-content:center; gap: 75px;',
     class = "sci-fi-line",
-    maxcard(150, shiny::HTML("<img src='penguin_map.png' style='max-width:120px; filter: drop-shadow(0 0 8px rgba(0,255,102,0.4));'>")),
-    maxcard(150, shiny::HTML("<img src='bodymass_flipperlen_plot.png' style='max-width:120px; filter: drop-shadow(0 0 8px rgba(0,255,102,0.4));'>")),
-    shiny::HTML("<img src='https://upload.wikimedia.org/wikipedia/commons/b/bf/Shiny_hex_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original' style='max-width: 110px; max-height:90px'></img>"),
+    maxcard(150, shiny::HTML("<img src='penguin_map.png' style='filter: drop-shadow(0 0 8px rgba(0,255,102,0.4));'>")),
+    maxcard(150, shiny::HTML("<img src='bodymass_flipperlen_plot.png' style='filter: drop-shadow(0 0 8px rgba(0,255,102,0.4));'>")),
+    bslib::card(
+      shiny::p("Web Apps", style = "margin-bottom: -1rem; margin-top: -1rem;"),
+      shiny::HTML("<img src='https://upload.wikimedia.org/wikipedia/commons/b/bf/Shiny_hex_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original' style='max-height:70px;'></img>"),
+                style = paste0("border:solid; width: 150px;")
+      ),
     style = 'position:relative; margin-inline:10%; display: flex; font-size: 14px; gap:20px;'
   )
   # Middle plot
@@ -72,13 +77,13 @@ card_portfolio_2 <- make_hud_card(
   id = "pt3",
   title = sec_3_lbl,
   header_colour = "#cdb4db",
-  h4(class = "sci-fi-line", "Predictive Pricing & Market Access Simulation"),
-  p(class = "sci-fi-line", "Multi-state econometric simulation engine built in R Shiny to model therapeutic pricing tiers and payer rebate dynamics."),
+  h4(class = "sci-fi-line", "Predictive Pricing & Market Access Simulation (Verdant Research)"),
+  p(class = "sci-fi-line", "Multi-state econometric simulation engine built in R to model therapeutic pricing tiers and payer rebate dynamics."),
   tags$ul(
     class = "sci-fi-list",
     tags$li(class = "sci-fi-line", "Ingests historical WAC, ASP, and formulary coverage matrices across 50+ jurisdictions."),
-    tags$li(class = "sci-fi-line", "Monte Carlo sensitivity engine evaluates 10,000+ pricing scenarios in under 1.5 seconds."),
-    tags$li(class = "sci-fi-line", "Automated executive deck export with dynamic confidence intervals.")
+    tags$li(class = "sci-fi-line", "Predicts drug picks by IPAY year based on either IRA or OBBBA frameworks."),
+    tags$li(class = "sci-fi-line", "Estimates federal savings under thousands of scenarios.")
   )
 )
 
@@ -87,12 +92,12 @@ card_portfolio_3 <- make_hud_card(
   id = "pt4",
   title = sec_4_lbl,
   header_colour = "#90be6d",
-  h4(class = "sci-fi-line", "Spatial Conservation Prioritization System"),
-  p(class = "sci-fi-line", "High-resolution species distribution modeling and corridor optimization platform for regional biodiversity management."),
+  h4(class = "sci-fi-line", "Spatial Conservation Prioritization Systems (BC Government)"),
+  p(class = "sci-fi-line", "Various R workflows and R Shiny applications to highlight high-reward conservation areas."),
   tags$ul(
     class = "sci-fi-list",
-    tags$li(class = "sci-fi-line", "Combines satellite remote sensing layers with field telemetry observations."),
-    tags$li(class = "sci-fi-line", "Identifies high-value habitat corridors under climate shift projections."),
-    tags$li(class = "sci-fi-line", "Interactive spatial decision-support dashboard deployed for conservation planners.")
+    tags$li(class = "sci-fi-line", "Zebra-Quagga mussels (highly damaging invasive freshwater species) prioritization model."),
+    tags$li(class = "sci-fi-line", "Fisher (endangered mammal) R Shiny app acts as interactive range map and collaboration hub for provincial hunters."),
+    tags$li(class = "sci-fi-line", "R Shiny app that maps river and stream connectivity and water provision - highlights chronic drought at the stream level.")
   )
 )

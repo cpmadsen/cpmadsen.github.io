@@ -69,8 +69,9 @@ make_arrow_svg = function(angle){
     )
 }
 
-maxcard = function(maxwidth = 100, ...) {
+maxcard = function(width = 100, ...) {
   bslib::card(...,
-              full_screen = T,
-              style = paste0("border:solid; max-width: ",maxwidth,"px;"))
+              full_screen = F,
+              class = 'maxcard',
+              style = paste0("border:solid; width: ",width,"px;"))
 }

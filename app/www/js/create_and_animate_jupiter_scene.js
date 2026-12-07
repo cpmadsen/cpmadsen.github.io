@@ -405,3 +405,14 @@ scrollPercent = Math.min(100, Math.max(0, scrollPercent));
 Shiny.setInputValue('scroll_pct', scrollPercent);
 }, 50);
 });
+
+//document.addEventListener("bslib.card", function(event) {
+//  const card = event.target;
+//  if (event.detail.fullScreen) {
+//    card._originalParent = card.parentNode;
+//    card._nextSibling = card.nextSibling;
+//    document.body.appendChild(card);
+//  } else if (card._originalParent) {
+//    card._originalParent.insertBefore(card, card._nextSibling);
+//  }
+//});
