@@ -172,6 +172,14 @@ document.addEventListener('DOMContentLoaded', function() {
         if (dismissedZone === zone.id) dismissedZone = null;
       }
 
+      // If a child bslib maxcard is currently expanded, clear inline transform so it can fill the screen
+            if (card.querySelector('.bslib-full-screen')) {
+              card.style.opacity = '1';
+              card.style.transform = 'none';
+              card.classList.add('is-interactive');
+              activeNavId = zone.id;
+              return;
+            }
       // Skip rendering intermediate cards while flying to a clicked destination
       if (navTargetId !== null && navTargetId !== zone.id) {
         card.style.opacity = '0';

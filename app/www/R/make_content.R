@@ -31,55 +31,40 @@ card_portfolio_1 <- make_hud_card(
   id = "pt2",
   title = sec_2_lbl,
   header_colour = "#8ecae6",
-  p(class = "sci-fi-line", "Automated pipeline converting raw tabular spreadsheets into interactive 3D interquartile range (IQR) volumetric boxplots."),
+  # p(class = "sci-fi-line", "Automated pipeline converting raw tabular spreadsheets into interactive 3D interquartile range (IQR) volumetric boxplots."),
   div(
     class = "sci-fi-line sci-fi-flex-row",
+    h2("Your Data", style = "margin-left:40%;margin-bottom:-1rem;"),
     span(
-      shiny::HTML("<img src='https://upload.wikimedia.org/wikipedia/commons/6/60/Microsoft_Office_Excel_%282025%E2%80%93present%29.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original' style='max-width:90px; filter: drop-shadow(0 0 8px rgba(0,255,102,0.4));'>"),
+      div(h5("E.g.:", style = 'margin-bottom:3rem;'),
+          shiny::HTML("<img src='https://upload.wikimedia.org/wikipedia/commons/6/60/Microsoft_Office_Excel_%282025%E2%80%93present%29.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original' style='max-width:60px; filter: drop-shadow(0 0 8px rgba(0,255,102,0.4));'>")),
       shiny::HTML("<img src='https://upload.wikimedia.org/wikipedia/commons/d/d7/Sql_data_base_with_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original' style='max-width:90px; filter: drop-shadow(0 0 8px rgba(0,255,102,0.4));'>"),
       tableOutput('penguins_tbl_output'),
-      style = 'position:relative; left:35%; font-size: 8px;'
+      style = 'position:relative; margin-inline:20%; display: flex; font-size: 14px; gap:40px;'
     ),
-    # div(
-      # style = "min-width: 280px; display: block;",
-      # reactable(
-      #   penguins,
-      #   searchable = TRUE,
-      #   highlight = TRUE,
-      #   defaultPageSize = 4,
-      #   theme = reactableTheme(
-      #     color = "#00ff66",
-      #     backgroundColor = "rgba(4, 16, 10, 0.7)",
-      #     borderColor = "rgba(0, 255, 102, 0.25)",
-      #     stripedColor = "rgba(0, 255, 102, 0.05)",
-      #     highlightColor = "rgba(0, 255, 102, 0.18)",
-      #     inputStyle = list(backgroundColor = "#04120a", color = "#00ff66", borderColor = "#00ff66")
-      #   )
-      # )
-    # )
   ),
   # Arrow pointing down - let's add diagonal to left and diagonal to right
   span(
     style='display:flex; justify-content:center; gap: 75px;',
     class = "sci-fi-line",
-    div(
-      style = "text-align: center; margin: 10px 0; transform: rotate(45deg)",
-      HTML('<svg width="48" height="48" viewBox="0 0 48 48" fill="none"><path d="M12 3V21M12 21L5 14M12 21L19 14" stroke="#00ff66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-    ),
-    div(
-      style = "text-align: center; margin: 10px 0;",
-      HTML('<svg width="48" height="48" viewBox="0 0 48 48" fill="none"><path d="M12 3V21M12 21L5 14M12 21L19 14" stroke="#00ff66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-    ),
-    div(
-      style = "text-align: center; margin: 10px 0; transform: rotate(-45deg)",
-      HTML('<svg width="48" height="48" viewBox="0 0 48 48" fill="none"><path d="M12 3V21M12 21L5 14M12 21L19 14" stroke="#00ff66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-    )
+    make_arrow_svg('down-left'),
+    make_arrow_svg('down'),
+    make_arrow_svg('down-right')
   ),
-  # Middle plot
-  div(
+  # Three outputs of data processes: tiny map, (static) plot, and Shiny app (just logo)
+  span(
+    style='display:flex; justify-content:center; gap: 75px;',
     class = "sci-fi-line",
-    plotlyOutput("excel_to_plotly_fig", height = "340px")
+    maxcard(150, shiny::HTML("<img src='penguin_map.png' style='max-width:120px; filter: drop-shadow(0 0 8px rgba(0,255,102,0.4));'>")),
+    maxcard(150, shiny::HTML("<img src='bodymass_flipperlen_plot.png' style='max-width:120px; filter: drop-shadow(0 0 8px rgba(0,255,102,0.4));'>")),
+    shiny::HTML("<img src='https://upload.wikimedia.org/wikipedia/commons/b/bf/Shiny_hex_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original' style='max-width: 110px; max-height:90px'></img>"),
+    style = 'position:relative; margin-inline:10%; display: flex; font-size: 14px; gap:20px;'
   )
+  # Middle plot
+  # div(
+  #   class = "sci-fi-line",
+  #   plotlyOutput("excel_to_plotly_fig", height = "340px")
+  # )
 )
 
 # --- Card 3: Portfolio 2 ---

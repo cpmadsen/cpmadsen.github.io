@@ -1,7 +1,5 @@
 library(shiny)
 library(bslib)
-library(plotly)
-library(magrittr)
 
 # Lay out section labels.
 sec_1_lbl = "About Me"
