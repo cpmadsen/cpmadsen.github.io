@@ -23,7 +23,7 @@ card_about <- make_hud_card(
       tags$a(href = "https://www.youtube.com/playlist?list=PLaEC-UvZNWQw", target = "_blank", "Playlist link"),
       ")")
     ),
-h5(class = "sci-fi-line", "TRANSMISSION UPLINK // CONTACT:", tags$a(href = "mailto:cpmadsenviking@gmail.com", "cpmadsenviking@gmail.com"))
+h5(class = "sci-fi-line", "CONTACT:", tags$a(href = "mailto:cpmadsenviking@gmail.com", "cpmadsenviking@gmail.com"))
 )
 
 # --- Card 2: Example Workflow ---
@@ -34,20 +34,21 @@ card_portfolio_1 <- make_hud_card(
   # p(class = "sci-fi-line", "Automated pipeline converting raw tabular spreadsheets into interactive 3D interquartile range (IQR) volumetric boxplots."),
   div(
     class = "sci-fi-line sci-fi-flex-row",
-    h2("Your Data", style = "margin-left:40%;margin-bottom:-1rem;"),
+    h3("Your Data", style = "width: 100%; max-width: 100%; text-align: center; margin-bottom:0rem;"),
     span(
       div(
-        h5("E.g.:", style = 'margin-bottom:3rem;'),
+        h5("E.g.:", style = 'margin-bottom:1rem;'),
         shiny::HTML("<img src='https://upload.wikimedia.org/wikipedia/commons/6/60/Microsoft_Office_Excel_%282025%E2%80%93present%29.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original' style='max-width:60px; filter: drop-shadow(0 0 8px rgba(0,255,102,0.4));'>")),
       shiny::HTML("<img src='https://upload.wikimedia.org/wikipedia/commons/d/d7/Sql_data_base_with_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original' style='max-width:90px; filter: drop-shadow(0 0 8px rgba(0,255,102,0.4));'>"),
       tableOutput('penguins_tbl_output'),
+      class = 'compressor-triptych',
       style = 'position:relative; margin-inline:20%; display: flex; font-size: 14px; gap:40px;'
     ),
   ),
   # Arrow pointing down - let's add diagonal to left and diagonal to right
   span(
     style='display:flex; justify-content:center; gap: 125px;',
-    class = "sci-fi-line",
+    class = "sci-fi-line sci-fi-flex-row compressor-triptych",
     make_arrow_svg('down-left'),
     make_arrow_svg('down'),
     make_arrow_svg('down-right')
@@ -96,8 +97,14 @@ card_portfolio_3 <- make_hud_card(
   p(class = "sci-fi-line", "Various R workflows and R Shiny applications to highlight high-reward conservation areas."),
   tags$ul(
     class = "sci-fi-list",
-    tags$li(class = "sci-fi-line", "Zebra-Quagga mussels (highly damaging invasive freshwater species) prioritization model."),
-    tags$li(class = "sci-fi-line", "Fisher (endangered mammal) R Shiny app acts as interactive range map and collaboration hub for provincial hunters."),
-    tags$li(class = "sci-fi-line", "R Shiny app that maps river and stream connectivity and water provision - highlights chronic drought at the stream level.")
+    tags$li(class = "sci-fi-line", "<a href='https://chrispmadsen.shinyapps.io/Flow_Trendmaster_3000/'>R Shiny app that maps river and stream connectivity and water provision - highlights chronic drought at the stream level.</a>"),
+    tags$li(class = "sci-fi-line", "<a href = 'https://chrispmadsen.shinyapps.io/ShinyCastle/'>Customized password protection for R Shiny apps</a>"),
+    tags$li(class = "sci-fi-line", "<a href= 'https://chrispmad.github.io/'>BC's Invasive Mussel Defence Program Data Dashboard</a>")
   )
 )
+
+# https://chrispmadsen.shinyapps.io/bc_invasives_dashboard/
+# https://chrispmadsen.shinyapps.io/Flow_Trendmaster_3000/
+# https://chrispmadsen.shinyapps.io/ShinyCastle/
+# https://chrispaulmadsen.shinyapps.io/RoadMortalityWebapp/
+

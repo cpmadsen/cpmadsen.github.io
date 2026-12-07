@@ -64,7 +64,7 @@ make_arrow_svg = function(angle){
   }
   
   div(
-    style = paste0("text-align: center; margin: 10px 0; max-width: 50px;"),
+    style = paste0("text-align: center; margin: 10px 0; max-width: 50px; color: #00ff66 !important;"),
     the_arrow
     )
 }

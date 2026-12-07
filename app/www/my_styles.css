@@ -416,7 +416,7 @@ body {
 /* Expanded card dimensions inside the overlay */
 .maxcard.is-custom-fullscreen {
   width: 100% !important;
-  height: 100% !important;
+  /*height: 100% !important;*/
   max-width: none !important;
   max-height: none !important;
   margin: 0 !important;
@@ -428,4 +428,19 @@ body {
 .maxcard.is-custom-fullscreen .card-body {
   flex: 1 1 auto;
   overflow: auto;
+}
+
+/* Formatting for phones and things with narrow screens */
+@media (max-width: 767.98px){
+  h5.sci-fi-line {
+    font-size: small;
+    color: white;
+    font-weight: bold;
+  }
+  
+  .compressor-triptych {
+    flex-wrap: wrap !important; 
+    justify-content: center !important; 
+    gap: 20px !important;
+  }
 }
