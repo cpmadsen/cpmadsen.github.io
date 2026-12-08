@@ -97,9 +97,9 @@ card_portfolio_3 <- make_hud_card(
   p(class = "sci-fi-line", "Various R workflows and R Shiny applications to highlight high-reward conservation areas."),
   tags$ul(
     class = "sci-fi-list",
-    tags$li(class = "sci-fi-line", "<a href='https://chrispmadsen.shinyapps.io/Flow_Trendmaster_3000/'>R Shiny app that maps river and stream connectivity and water provision - highlights chronic drought at the stream level.</a>"),
-    tags$li(class = "sci-fi-line", "<a href = 'https://chrispmadsen.shinyapps.io/ShinyCastle/'>Customized password protection for R Shiny apps</a>"),
-    tags$li(class = "sci-fi-line", "<a href= 'https://chrispmad.github.io/'>BC's Invasive Mussel Defence Program Data Dashboard</a>")
+    tags$li(class = "sci-fi-line", HTML("<a href='https://chrispmadsen.shinyapps.io/Flow_Trendmaster_3000/'>R Shiny app</a> that maps river and stream connectivity and water provision - highlights chronic drought at the stream level.")),
+    tags$li(class = "sci-fi-line", HTML("<a href = 'https://chrispmadsen.shinyapps.io/ShinyCastle/'>Customized password protection</a> for R Shiny apps")),
+    tags$li(class = "sci-fi-line", HTML("BC's Invasive Mussel Defence Program Data <a href= 'https://chrispmad.github.io/'>Dashboard</a>"))
   )
 )
 
